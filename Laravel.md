@@ -115,7 +115,9 @@ trait StyledCommand
 }
 ```
 
-### app/Console/Commands/TestCmd.php (`handle()` 的 `try` 部分為範例)
+### app/Console/Commands/TestCmd.php
+
+`handle()` 的 `try` 部分為範例
 
 ```php
 <?php
