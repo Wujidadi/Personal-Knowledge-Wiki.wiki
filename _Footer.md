@@ -1,1 +1,1 @@
-Personal Knowledge Wiki @Taras Alatmiuë
+Personal Knowledge Wiki @Wujidadi 2023
