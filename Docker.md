@@ -6,7 +6,11 @@ Docker Compose 拉起來的容器，若初始命令只是 `bash`、`zsh` 之類�
 當然當我們的服務寫好，就可以直接 run 這個服務而不必執行上述的背景指令了（前提是你的服務也要是永遠執行的）  
 參考資料：[Running Docker Containers Indefinitely#Never Ending Commands](https://www.baeldung.com/ops/running-docker-containers-indefinitely#1-never-ending-commands)
 
-## `docker buildx` 參考指令
+## Docker Buildx
+
+參考資料：[【 Container】使用 Buildx 建構多重系統架構的 Docker 映像檔](https://learningsky.io/building-multi-platform-docker-image/)
+
+### `docker buildx` 參考指令
 
 ```bash
 docker buildx build --no-cache --progress=plain --output type=docker --platform linux/amd64,linux/arm64 --rm -t wujidadi/ap:3.4 -t wujidadi/ap:latest ap/3.4 2>&1 | tee $D/docker-build-ap.log
