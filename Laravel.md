@@ -2,12 +2,41 @@
 
 設定 Git ignore 以避免測試命令行被加入版控，  
 並將樣式輸出的程式碼拆分到 trait 中，使測試命令行程式本體保持清潔。  
-所有的測試命令行檔案都以 `Test` 開頭，以下範例為 `TestCmd`。
+所有的測試命令行檔案都以 `Test` 開頭，以下範例為 `TestCmd`。  
+注意以下程式碼中使用了自訂的 `JsonFlag` 常數物件（有程式碼）。
 
 ### app/Console/Commands/.gitignore
 
-```
+```gitignore
 Test*
+```
+
+### app/Constants/JsonFlag.php
+
+```php
+<?php
+
+namespace App\Constants;
+
+/**
+ * JSON flag 常數
+ */
+class JsonFlag
+{
+    /**
+     * JSON 不轉義，值 = `320`（`JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE`）
+     *
+     * @var int
+     */
+    public const UNESCAPED = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+
+    /**
+     * JSON 不轉義格式化，值 = `448`（`JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT`）
+     *
+     * @var int
+     */
+    public const PRETTY = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT;
+}
 ```
 
 ### app/Console/Trait/StyledCommand.php
@@ -77,6 +106,7 @@ trait StyledCommand
     /**
      * Set the output style of the console command.
      *
+     * @param string $styleName
      * @return void
      */
     protected function setOutputStyle(string $styleName): void
@@ -87,9 +117,12 @@ trait StyledCommand
     /**
      * Output the console command result with specified custom style.
      *
+     * @param mixed $data
+     * @param bool $json
+     * @param bool $prettyJson
      * @return void
      */
-    protected function export(mixed $data, bool $json = false): void
+    protected function export(mixed $data, bool $json = false, bool $prettyJson = true): void
     {
         switch (true) {
             case is_string($data):
@@ -105,7 +138,7 @@ trait StyledCommand
             case is_object($data):
             default:
                 if ($json) {
-                    $this->line(json_encode($data, JsonFlag::PRETTY), $this->outputStyle);
+                    $this->line(json_encode($data, $prettyJson ? JsonFlag::PRETTY : JsonFlag::UNESCAPED), $this->outputStyle);
                 } else {
                     $this->line(var_export($data, true), $this->outputStyle);
                 }
