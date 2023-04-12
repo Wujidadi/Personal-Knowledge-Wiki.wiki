@@ -17,7 +17,7 @@
 }
 ```
 
-## Run on Save 插件（`emeraldwalk.runonsave`）的使用方式
+## Run on Save 插件 (`emeraldwalk.runonsave`) 的使用方式
 
 在設定檔的 `settings` 項加入以下設定，即可**在存檔時自動執行自訂指令**：
 > 範例為存檔時自動執行專案根目錄下的 `.vscode-php-cs-fix` 以進行 PHP CS Fixer 格式化
