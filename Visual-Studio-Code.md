@@ -37,7 +37,7 @@
 ## 用 `tasks` 執行自訂指令並綁定快捷鍵
 
 1. 在設定檔加入 `tasks` 項，或在現有的 `tasks` 項中加入以下設定：
-   ```json
+   ```jsonc
    "tasks": {
        "version": "2.0.0",
        "tasks": [
