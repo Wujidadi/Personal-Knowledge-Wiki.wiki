@@ -2,4 +2,4 @@
 
 `java -XshowSettings:properties -version`
 
-裡面的 java.home 就是
+裡面的 `java.home` 就是
