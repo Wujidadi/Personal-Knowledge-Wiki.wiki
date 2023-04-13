@@ -47,3 +47,8 @@ void CheckSymbolIsSynchronized(string symbolName)
 [Wujidadi.tpl](https://github.com/Wujidadi/Personal-Knowledge-Wiki/blob/main/MQL/Wujidadi.tpl)  
 放到 `MQL5` 目錄下的 `Profiles\Templates` 資料夾內
 
+## 研讀進度
+
+> 2022-05-02
+
+[同步交易品種](https://www.mql5.com/zh/docs/marketinformation/symbolissynchronized)
